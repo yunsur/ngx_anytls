@@ -6,12 +6,20 @@ on:
       debian_version:
         description: "Debian version (e.g. 12)"
         required: true
+        type: choice
+        options:
+          - "12"
+          - "13"
+          - "14"
+        default: "12"
       nginx_version:
-        description: "Nginx version (e.g. 1.30.3)"
+        description: "Nginx version (e.g. 1.30.9)"
         required: true
+        type: string
       module_version:
         description: "ngx_anytls version (e.g. 1.0.0)"
         required: true
+        type: string
 
 jobs:
   build:
@@ -45,9 +53,9 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: "v${{ inputs.module_version }}"
-          name: "Release v${{ inputs.module_version }}"
-          body: "Release v${{ inputs.module_version }}"
+          tag_name: "v${{ inputs.module_version }}-nginx-${{ inputs.nginx_version }}"
+          name: "Release v${{ inputs.module_version }} (nginx-${{ inputs.nginx_version }})"
+          body: "Release v${{ inputs.module_version }} for nginx-${{ inputs.nginx_version }}"          
           files: |
             ./debs/*.deb
         env:
